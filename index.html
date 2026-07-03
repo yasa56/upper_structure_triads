@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upper Structure Triads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161c;
+    --panel:#1c1f28;
+    --panel-2:#22262f;
+    --ivory:#f4f1e8;
+    --gold:#c9a24b;
+    --gold-dim:#8a7238;
+    --teal:#4fb8a6;
+    --teal-dim:#356e64;
+    --line:#333846;
+    --text-dim:#9a9fae;
+    --key-cream:#eeead9;
+    --key-cream-shadow:#d8d3bd;
+    --key-black:#1a1c22;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:radial-gradient(ellipse at top, #1e212b 0%, var(--ink) 55%);
+    color:var(--ivory);
+    font-family:'Source Sans 3', sans-serif;
+    min-height:100vh;
+    padding:32px 20px 60px;
+  }
+  .wrap{max-width:920px; margin:0 auto;}
+
+  header{margin-bottom:28px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); font-weight:600; margin-bottom:8px;
+  }
+  h1{
+    font-family:'Fraunces', serif; font-weight:500;
+    font-size:clamp(28px,4.5vw,42px); margin:0 0 8px; line-height:1.1;
+    letter-spacing:-0.01em;
+  }
+  .sub{color:var(--text-dim); font-size:15px; max-width:56ch; line-height:1.5;}
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:20px;
+  }
+  .panel h2{
+    font-family:'Fraunces', serif; font-weight:500;
+    margin:0 0 14px; color:var(--text-dim);
+    text-transform:uppercase; font-size:12px; letter-spacing:.14em;
+  }
+
+  .root-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .root-btn{
+    width:44px; height:44px; border-radius:9px; border:1px solid var(--line);
+    background:var(--panel-2); color:var(--ivory); font-family:'Fraunces',serif;
+    font-size:15px; cursor:pointer; transition:.15s;
+  }
+  .root-btn:hover{border-color:var(--gold);}
+  .root-btn.active{
+    background:var(--gold); color:#1a1508; border-color:var(--gold); font-weight:600;
+  }
+
+  .ust-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px;}
+  .ust-btn{
+    text-align:left;
+    background:var(--panel-2); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; cursor:pointer; color:var(--ivory); transition:.15s;
+  }
+  .ust-btn:hover{border-color:var(--teal);}
+  .ust-btn.active{border-color:var(--teal); background:#1d3430;}
+  .ust-name{font-family:'Fraunces',serif; font-size:15px; font-weight:500;}
+  .ust-degrees{color:var(--teal); font-size:12.5px; margin-top:3px; letter-spacing:.02em;}
+  .ust-flavor{color:var(--text-dim); font-size:12px; margin-top:4px; line-height:1.4;}
+
+  .stage{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px 22px 22px;
+  }
+
+  .readout{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:16px;
+    margin-bottom:20px; flex-wrap:wrap;
+  }
+  .chord-label{font-family:'Fraunces',serif; font-size:26px; font-weight:500;}
+  .chord-label .slash{color:var(--text-dim); font-weight:400; margin:0 6px;}
+  .chord-label .upper{color:var(--teal);}
+  .chord-label .lower{color:var(--gold);}
+  .play-btn{
+    background:var(--teal); color:#0d1f1b; border:none; border-radius:999px;
+    padding:12px 26px; font-weight:600; font-size:14px; letter-spacing:.03em;
+    cursor:pointer; transition:.15s; font-family:'Source Sans 3',sans-serif;
+  }
+  .play-btn:hover{background:#63cbb9;}
+  .play-btn:active{transform:scale(.97);}
+  .play-btn.arp{
+    background:transparent; color:var(--teal); border:1px solid var(--teal);
+    margin-left:8px;
+  }
+  .play-btn.arp:hover{background:#173430;}
+  .play-btn.stop-btn{
+    background:transparent; color:#e0847e; border:1px solid #e0847e;
+    margin-left:8px;
+  }
+  .play-btn.stop-btn:hover{background:#331c1a;}
+  .play-btn.midi-btn{
+    background:transparent; color:var(--gold); border:1px solid var(--gold);
+    margin-left:8px;
+  }
+  .play-btn.midi-btn:hover{background:#2b2214;}
+  .play-btn.pdf-btn{
+    background:transparent; color:#b39ddb; border:1px solid #b39ddb;
+    margin-left:8px;
+  }
+  .play-btn.pdf-btn:hover{background:#241f33;}
+
+  /* ---- keyboard block, styled after the chord-guide reference ---- */
+  .keyboard-card{
+    background:#fbf9f2;
+    border-radius:12px;
+    padding:16px 16px 18px;
+  }
+  .oct-row{
+    display:flex; margin-bottom:4px;
+  }
+  .oct-label{
+    flex:1; text-align:left;
+    font-size:10.5px; letter-spacing:.12em; color:#8d8874; font-weight:700;
+    padding-left:2px;
+  }
+  .keyboard{
+    position:relative;
+    display:flex;
+    height:156px;
+  }
+  .white-key{
+    position:relative;
+    flex:1;
+    background:linear-gradient(180deg, var(--key-cream), var(--key-cream-shadow));
+    border:1px solid #c9c4ab;
+    border-radius:0 0 6px 6px;
+    display:flex; align-items:flex-end; justify-content:center;
+    padding-bottom:8px;
+  }
+  .white-key .wk-letter{
+    font-size:11px; color:#8d8874; font-weight:600;
+  }
+  .white-key.hi{
+    color:#fff;
+  }
+  .white-key.hi.gold{background:linear-gradient(180deg, var(--gold), #a5813a); border-color:#8a7238;}
+  .white-key.hi.teal{background:linear-gradient(180deg, var(--teal), #37897a); border-color:#2c6d61;}
+  .white-key.hi .wk-letter{color:#fff; font-weight:700; font-size:12.5px;}
+  .white-key .deg-badge{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+    background:rgba(0,0,0,.28); color:#fff; font-size:9.5px; font-weight:700;
+    padding:2px 5px; border-radius:5px; white-space:nowrap;
+  }
+
+  .black-key{
+    position:absolute; top:0; width:5.4%; height:62%;
+    background:linear-gradient(180deg,#2c2e35, var(--key-black));
+    border-radius:0 0 5px 5px; z-index:2;
+    border:1px solid #000;
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px;
+  }
+  .black-key .bk-letter{font-size:9px; color:#9aa0ad; font-weight:600;}
+  .black-key.hi.gold{background:linear-gradient(180deg, var(--gold-dim), #6b551f);}
+  .black-key.hi.teal{background:linear-gradient(180deg, var(--teal-dim), #204e46);}
+  .black-key.hi .bk-letter{color:#fff; font-weight:700;}
+  .black-key .deg-badge{
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    background:rgba(0,0,0,.35); color:#fff; font-size:8.5px; font-weight:700;
+    padding:1px 4px; border-radius:4px; white-space:nowrap;
+  }
+
+  /* ---- role breakdown panel, styled after the left/right hand panel ---- */
+  .role-panel{
+    display:grid; grid-template-columns:1fr 1fr;
+    border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; margin-top:18px;
+  }
+  .role-col{padding:16px 18px;}
+  .role-col.bass{background:#241e12; border-right:1px solid var(--line);}
+  .role-col.upper{background:#122320;}
+  .role-title{
+    display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px;
+  }
+  .role-dot{width:10px; height:10px; border-radius:50%;}
+  .role-dot.gold{background:var(--gold);}
+  .role-dot.teal{background:var(--teal);}
+  .role-title.gold-text{color:var(--gold);}
+  .role-title.teal-text{color:var(--teal);}
+  .note-chain{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .note-pill{
+    display:flex; flex-direction:column; align-items:center;
+    background:var(--panel-2); border:1px solid var(--line); border-radius:10px;
+    padding:6px 10px; min-width:38px;
+  }
+  .note-pill .np-name{font-family:'Fraunces',serif; font-size:15px;}
+  .note-pill .np-deg{font-size:9.5px; color:var(--text-dim); margin-top:1px;}
+  .chain-arrow{color:var(--text-dim); font-size:13px;}
+
+  .legend{display:flex; gap:20px; margin-top:16px; flex-wrap:wrap;}
+  .legend-item{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-dim);}
+  .swatch{width:11px; height:11px; border-radius:3px;}
+  .swatch.gold{background:var(--gold);}
+  .swatch.teal{background:var(--teal);}
+
+  .note{
+    color:var(--text-dim); font-size:13px; line-height:1.6; margin-top:18px;
+    border-top:1px solid var(--line); padding-top:16px;
+  }
+  .note b{color:var(--ivory); font-weight:600;}
+
+  .glossary-sub{color:var(--text-dim); font-size:13px; line-height:1.55; margin:-6px 0 16px; max-width:64ch;}
+  .glossary-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px;
+  }
+  .gloss-card{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px;
+  }
+  .gloss-top{display:flex; align-items:baseline; gap:8px; margin-bottom:4px;}
+  .gloss-sym{
+    font-family:'Fraunces',serif; font-weight:600; font-size:16px; color:var(--teal);
+  }
+  .gloss-name{font-size:12px; color:var(--text-dim);}
+  .gloss-note{
+    display:inline-block; margin-left:auto; background:var(--gold); color:#1a1508;
+    font-weight:700; font-size:11.5px; padding:2px 7px; border-radius:6px;
+  }
+  .gloss-desc{font-size:12.5px; color:var(--ivory); line-height:1.45; opacity:.85;}
+
+  .sequence-panel{padding-bottom:24px;}
+  .seq-header{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:14px; margin-bottom:16px;
+  }
+  .seq-template-label{color:var(--text-dim); font-size:12.5px; margin-top:2px; min-height:16px;}
+  .seq-buttons{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .vl-toggle{
+    display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-dim);
+    cursor:pointer; user-select:none; margin-right:4px;
+  }
+  .vl-toggle input{
+    appearance:none; width:34px; height:19px; border-radius:999px;
+    background:var(--panel-2); border:1px solid var(--line); position:relative;
+    cursor:pointer; transition:.15s; flex-shrink:0;
+  }
+  .vl-toggle input::before{
+    content:''; position:absolute; top:1px; left:1px; width:15px; height:15px;
+    border-radius:50%; background:var(--text-dim); transition:.15s;
+  }
+  .vl-toggle input:checked{background:#1d3430; border-color:var(--teal);}
+  .vl-toggle input:checked::before{background:var(--teal); transform:translateX(15px);}
+
+  .zoom-controls{
+    position:fixed; bottom:18px; right:18px; z-index:100;
+    display:flex; align-items:center; gap:4px;
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:5px; box-shadow:0 6px 20px rgba(0,0,0,.45);
+  }
+  .zoom-btn{
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--line);
+    background:var(--panel-2); color:var(--ivory); font-size:17px; font-weight:600;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    line-height:1; padding:0; transition:.15s;
+  }
+  .zoom-btn:hover{border-color:var(--teal); color:var(--teal);}
+  .zoom-btn:active{transform:scale(.92);}
+  .zoom-label{
+    background:transparent; border:none; color:var(--text-dim); font-size:11px;
+    font-weight:600; width:42px; cursor:pointer; padding:0; font-family:'Source Sans 3',sans-serif;
+  }
+  .zoom-label:hover{color:var(--gold);}
+
+  .print-sheet{ display:none; }
+
+  @media print{
+    body *{ visibility:hidden; }
+    .print-sheet, .print-sheet *{ visibility:visible; }
+    .print-sheet{
+      display:block; position:absolute; top:0; left:0; width:100%;
+      background:#fff; color:#111; font-family:'Source Sans 3', sans-serif;
+      padding:20px 30px;
+    }
+    .ps-title{ font-family:'Fraunces',serif; font-size:22px; font-weight:600; margin-bottom:4px; }
+    .ps-sub{ font-size:11px; color:#555; margin-bottom:18px; }
+    .ps-chord{ margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid #ddd; page-break-inside:avoid; }
+    .ps-chord-title{ font-family:'Fraunces',serif; font-size:16px; font-weight:600; margin-bottom:6px; color:#111; }
+    .ps-row{ margin-bottom:5px; font-size:12px; }
+    .ps-row .ps-label{ font-weight:700; letter-spacing:.04em; font-size:10px; text-transform:uppercase; }
+    .ps-row.ps-left .ps-label{ color:#8a7238; }
+    .ps-row.ps-right .ps-label{ color:#2c6d61; }
+    .ps-row .ps-notes{ font-size:12.5px; color:#222; margin-top:1px; }
+    .ps-narrative{ font-size:10.5px; color:#555; font-style:italic; margin-top:5px; }
+  }
+  .seq-regenerate{
+    background:transparent; color:var(--gold); border:1px solid var(--gold);
+  }
+  .seq-regenerate:hover{background:#2b2214;}
+  .seq-chips{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px;
+  }
+  .seq-chip{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:10px;
+    padding:12px 12px 10px; cursor:pointer; transition:.15s; text-align:center;
+  }
+  .seq-chip:hover{border-color:var(--teal);}
+  .seq-chip .sc-num{font-size:10.5px; color:var(--text-dim); letter-spacing:.1em; margin-bottom:6px;}
+  .seq-chip .sc-chord{font-family:'Fraunces',serif; font-size:18px;}
+  .seq-chip .sc-chord .sc-lower{color:var(--gold);}
+  .seq-chip .sc-chord .sc-slash{color:var(--text-dim); font-weight:400; margin:0 3px;}
+  .seq-chip .sc-chord .sc-upper{color:var(--teal);}
+  .seq-chip .sc-ust{font-size:11px; color:var(--text-dim); margin-top:4px;}
+  .seq-chip.playing{
+    border-color:var(--teal); background:#173430;
+    box-shadow:0 0 0 2px rgba(79,184,166,.35);
+  }
+
+  .audio-banner{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    flex-wrap:wrap;
+    background:#1a2733; border:1px solid #2b4258;
+    border-radius:12px; padding:14px 18px; margin-bottom:20px;
+  }
+  .audio-banner.hidden{display:none;}
+  .audio-banner-title{font-weight:700; font-size:14.5px; color:#bfe0ff;}
+  .audio-banner-sub{font-size:12.5px; color:var(--text-dim); margin-top:2px;}
+  .enable-audio-btn{
+    background:var(--gold); color:#1a1508; border:none; border-radius:999px;
+    padding:10px 20px; font-weight:700; font-size:13.5px; cursor:pointer;
+    white-space:nowrap; font-family:'Source Sans 3',sans-serif;
+  }
+  .enable-audio-btn:hover{background:#ddb75d;}
+  .enable-audio-btn.done{background:var(--teal); color:#0d1f1b;}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+
+  <header>
+    <div class="eyebrow">Jazz Harmony · Interactive</div>
+    <h1>Upper Structure Triads</h1>
+    <p class="sub">A simple triad, floated over a dominant 7th bass, is often the fastest way to a rich altered or extended sound. Pick a root and a structure to see — and hear — exactly which triad lands where.</p>
+  </header>
+
+  <div class="audio-banner" id="audioBanner">
+    <div class="audio-banner-text">
+      <div class="audio-banner-title">🔊 Tap to enable audio</div>
+      <div class="audio-banner-sub">Required once per session — works in Chrome, Firefox &amp; Safari</div>
+    </div>
+    <button class="enable-audio-btn" id="enableAudioBtn">Enable Audio</button>
+  </div>
+
+  <div class="panel">
+    <h2>Bass root (dominant 7)</h2>
+    <div class="root-row" id="rootRow"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Upper structure</h2>
+    <div class="ust-grid" id="ustRow"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Glossary — what the symbols mean, in <span id="glossaryRootLabel">C</span></h2>
+    <p class="glossary-sub">Every symbol is just a note's distance from the root, given a nickname. Flats (b) pull toward tension/darkness, sharps (#) push toward brightness/edge, plain numbers (9, 11, 13) stay smooth.</p>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+
+  <div class="stage">
+    <div class="readout">
+      <div class="chord-label" id="chordLabel"></div>
+      <div>
+        <button class="play-btn" id="playBtn">▶ Play stacked</button>
+        <button class="play-btn arp" id="playArpBtn">♪ Play arpeggiated</button>
+        <button class="play-btn stop-btn" id="stopBtn">■ Stop</button>
+        <button class="play-btn midi-btn" id="exportChordMidiBtn">⭳ Export chord MIDI</button>
+      </div>
+    </div>
+    <div id="audioStatus" style="font-size:11.5px; color:var(--text-dim); margin:-8px 0 14px;"></div>
+
+    <div class="keyboard-card">
+      <div class="oct-row" id="octRow"></div>
+      <div class="keyboard" id="keyboard"></div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="swatch gold"></span> Bass triad — root · 3 · b7</div>
+      <div class="legend-item"><span class="swatch teal"></span> Upper structure triad</div>
+    </div>
+
+    <div class="role-panel">
+      <div class="role-col bass">
+        <div class="role-title gold-text"><span class="role-dot gold"></span>BASS TRIAD</div>
+        <div class="note-chain" id="bassChain"></div>
+      </div>
+      <div class="role-col upper">
+        <div class="role-title teal-text"><span class="role-dot teal"></span>UPPER STRUCTURE</div>
+        <div class="note-chain" id="upperChain"></div>
+      </div>
+    </div>
+
+    <div class="note" id="explainer"></div>
+  </div>
+
+  <div class="panel sequence-panel">
+    <div class="seq-header">
+      <div>
+        <h2 style="margin-bottom:2px;">6-Chord Sequence</h2>
+        <div class="seq-template-label" id="seqTemplateLabel"></div>
+      </div>
+      <div class="seq-buttons">
+        <label class="vl-toggle">
+          <input type="checkbox" id="smoothToggle" checked>
+          <span>Smooth voice-leading</span>
+        </label>
+        <button class="play-btn seq-regenerate" id="regenBtn">⟳ Regenerate</button>
+        <button class="play-btn" id="playSeqBtn">▶ Play sequence</button>
+        <button class="play-btn midi-btn" id="exportSeqMidiBtn">⭳ Export sequence MIDI</button>
+        <button class="play-btn pdf-btn" id="exportSeqPdfBtn">🖨 Printable page (PDF)</button>
+      </div>
+    </div>
+    <div class="seq-chips" id="seqChips"></div>
+    <p class="glossary-sub" style="margin-top:14px;">Tap a chord to load it into the explorer above. Each regenerate picks a new tonic, a new progression shape, and a new upper structure for every chord.</p>
+  </div>
+
+</div>
+
+<div class="print-sheet" id="printSheet"></div>
+
+<div class="zoom-controls">
+  <button class="zoom-btn" id="zoomOutBtn" title="Zoom out">−</button>
+  <button class="zoom-label" id="zoomResetBtn" title="Reset zoom">100%</button>
+  <button class="zoom-btn" id="zoomInBtn" title="Zoom in">+</button>
+</div>
+
+<script>
+const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const DEGREE_NAMES = ['R','b9','9','#9','3','11','#11','5','b13','13','b7','maj7'];
+
+const USTS = [
+  { key:'II',   label:'II triad',    offset:2,  flavor:'The classic Herbie Hancock sound — bright, extended, not altered.' },
+  { key:'bIIb', label:'bII triad',   offset:1,  flavor:'Phrygian-dominant color. Dark and exotic, common in minor ii–V–i.' },
+  { key:'bIII', label:'bIII triad',  offset:3,  flavor:'Sharp-9 blues tension — the "Hendrix chord" upper structure.' },
+  { key:'IV#',  label:'#IV triad',   offset:6,  flavor:'Lydian-dominant, whole-tone leaning. Slippery and modern.' },
+  { key:'bVI',  label:'bVI triad',   offset:8,  flavor:'Fully altered dominant — b13, #9. Dense, outside, resolves hard.' },
+  { key:'bVII', label:'bVII triad',  offset:10, flavor:'Dominant 9sus color. Open and consonant, great for vamps.' },
+];
+
+const DEGREE_INFO = [
+  { sym:'R',   semis:0,  name:'Root',            desc:'The home note. Everything else is measured from here.' },
+  { sym:'3',   semis:4,  name:'Major 3rd',        desc:'Defines the chord as major/dominant.' },
+  { sym:'5',   semis:7,  name:'Perfect 5th',      desc:'Stable and neutral — adds little tension.' },
+  { sym:'b7',  semis:10, name:'Flat 7th',         desc:'What makes it a dominant chord; wants to resolve.' },
+  { sym:'9',   semis:2,  name:'9th (the 2nd, up an octave)', desc:'Mild sweetness, standard jazz color.' },
+  { sym:'b9',  semis:1,  name:'Flat 9',           desc:'Tense, exotic — a deliberate "wrong note."' },
+  { sym:'#9',  semis:3,  name:'Sharp 9',          desc:'The "Hendrix chord" crunch — bluesy dissonance.' },
+  { sym:'11',  semis:5,  name:'11th (the 4th, up an octave)', desc:'Open, suspended, a little unresolved.' },
+  { sym:'#11', semis:6,  name:'Sharp 11',         desc:'Bright, floaty — modern jazz shimmer.' },
+  { sym:'13',  semis:9,  name:'13th (the 6th, up an octave)', desc:'Sweet, smooth lift without tension.' },
+  { sym:'b13', semis:8,  name:'Flat 13',          desc:'Dark, moody — pulls toward resolution.' },
+];
+
+const PROGRESSION_TEMPLATES = [
+  { name:'Circle of fifths (descending)', offsets:[0,5,10,3,8,1] },
+  { name:'ii–V–I–vi turnaround, twice around', offsets:[2,7,0,9,2,7] },
+  { name:'Chromatic descent (side-slipping)', offsets:[0,11,10,9,8,7] },
+  { name:'ii–V chain in whole steps', offsets:[0,2,4,6,8,10] },
+];
+
+let sequence = [];
+
+let root = 0;
+let ustIndex = 0;
+let audioCtx = null;
+let activeAudioNodes = [];
+let activeTimeouts = [];
+
+function degreeOf(semitoneFromRoot){
+  return DEGREE_NAMES[((semitoneFromRoot % 12) + 12) % 12];
+}
+function noteName(pitchClass){
+  return NOTE_NAMES[((pitchClass % 12) + 12) % 12];
+}
+function bassNotes(r){ return [0,4,10].map(o => (r+o) % 12); }
+function upperNotes(r, offset){ return [0,4,7].map(o => (r+offset+o) % 12); }
+function upperDegrees(offset){ return [0,4,7].map(o => degreeOf(offset+o)); }
+
+// ---------- root selector ----------
+const rootRow = document.getElementById('rootRow');
+NOTE_NAMES.forEach((n,i)=>{
+  const b = document.createElement('button');
+  b.className = 'root-btn' + (i===root?' active':'');
+  b.textContent = n;
+  b.onclick = ()=>{ root=i; refreshUI(); };
+  b.dataset.idx = i;
+  rootRow.appendChild(b);
+});
+
+// ---------- UST selector ----------
+const ustRow = document.getElementById('ustRow');
+USTS.forEach((u,i)=>{
+  const b = document.createElement('div');
+  b.className = 'ust-btn' + (i===ustIndex?' active':'');
+  b.innerHTML = `<div class="ust-name">${u.label}</div>
+                 <div class="ust-degrees" data-deg></div>
+                 <div class="ust-flavor">${u.flavor}</div>`;
+  b.onclick = ()=>{ ustIndex=i; refreshUI(); };
+  b.dataset.idx = i;
+  ustRow.appendChild(b);
+});
+
+// ---------- keyboard geometry ----------
+const WHITE_PC = [0,2,4,5,7,9,11];
+const WHITE_LETTERS = ['C','D','E','F','G','A','B'];
+const NUM_OCTAVES = 3;
+const BASS_OCT = 0;
+const UPPER_OCT = 2;
+const OCT_NUMS = [2,3,4]; // just for labeling, matches reference style
+
+function buildKeyboard(){
+  const kb = document.getElementById('keyboard');
+  kb.innerHTML = '';
+  const whiteKeys = [];
+  for(let oct=0; oct<NUM_OCTAVES; oct++){
+    WHITE_PC.forEach((pc,i)=> whiteKeys.push({pc, oct, letter:WHITE_LETTERS[i]}));
+  }
+  const whiteCount = whiteKeys.length;
+  whiteKeys.forEach(wk=>{
+    const key = document.createElement('div');
+    key.className = 'white-key';
+    key.dataset.pc = wk.pc;
+    key.dataset.oct = wk.oct;
+    key.innerHTML = `<span class="wk-letter">${wk.letter}</span>`;
+    kb.appendChild(key);
+  });
+  let blackOffsets = [[0,1,'C#'],[1,3,'D#'],[3,6,'F#'],[4,8,'G#'],[5,10,'A#']];
+  for(let oct=0; oct<NUM_OCTAVES; oct++){
+    blackOffsets.forEach(([wIdxInOct, pc, name])=>{
+      const globalWhiteIdx = oct*7 + wIdxInOct;
+      const black = document.createElement('div');
+      black.className = 'black-key';
+      black.dataset.pc = pc;
+      black.dataset.oct = oct;
+      black.innerHTML = `<span class="bk-letter">${name}</span>`;
+      const leftPct = ((globalWhiteIdx+1) / whiteCount) * 100;
+      black.style.left = `calc(${leftPct}% - 2.7%)`;
+      kb.appendChild(black);
+    });
+  }
+
+  // octave labels aligned above each C
+  const octRow = document.getElementById('octRow');
+  octRow.innerHTML = '';
+  for(let oct=0; oct<NUM_OCTAVES; oct++){
+    const lbl = document.createElement('div');
+    lbl.className = 'oct-label';
+    lbl.style.flex = '7';
+    lbl.textContent = 'OCT ' + OCT_NUMS[oct];
+    octRow.appendChild(lbl);
+  }
+}
+buildKeyboard();
+
+function paintKeyboard(){
+  const kb = document.getElementById('keyboard');
+  kb.querySelectorAll('.white-key, .black-key').forEach(k=>{
+    k.classList.remove('hi','gold','teal');
+    const existing = k.querySelector('.deg-badge');
+    if(existing) existing.remove();
+  });
+
+  const bNotes = bassNotes(root);
+  const ust = USTS[ustIndex];
+  const uNotes = upperNotes(root, ust.offset);
+  const uDegs = upperDegrees(ust.offset);
+
+  bNotes.forEach(pc=>{
+    const el = kb.querySelector(`[data-pc="${pc}"][data-oct="${BASS_OCT}"]`);
+    if(el){
+      el.classList.add('hi','gold');
+      const badge = document.createElement('div');
+      badge.className = 'deg-badge';
+      badge.textContent = degreeOf(pc-root);
+      el.appendChild(badge);
+    }
+  });
+
+  uNotes.forEach((pc,i)=>{
+    const el = kb.querySelector(`[data-pc="${pc}"][data-oct="${UPPER_OCT}"]`);
+    if(el){
+      el.classList.add('hi','teal');
+      const badge = document.createElement('div');
+      badge.className = 'deg-badge';
+      badge.textContent = uDegs[i];
+      el.appendChild(badge);
+    }
+  });
+}
+
+function buildChains(){
+  const bassChain = document.getElementById('bassChain');
+  const upperChain = document.getElementById('upperChain');
+  bassChain.innerHTML = '';
+  upperChain.innerHTML = '';
+
+  const bNotes = bassNotes(root);
+  const ust = USTS[ustIndex];
+  const uNotes = upperNotes(root, ust.offset);
+  const uDegs = upperDegrees(ust.offset);
+
+  bNotes.forEach((pc,i)=>{
+    if(i>0){
+      const arrow = document.createElement('span');
+      arrow.className = 'chain-arrow'; arrow.textContent = '→';
+      bassChain.appendChild(arrow);
+    }
+    const pill = document.createElement('div');
+    pill.className = 'note-pill';
+    pill.innerHTML = `<span class="np-name">${noteName(pc)}</span><span class="np-deg">${degreeOf(pc-root)}</span>`;
+    bassChain.appendChild(pill);
+  });
+
+  uNotes.forEach((pc,i)=>{
+    if(i>0){
+      const arrow = document.createElement('span');
+      arrow.className = 'chain-arrow'; arrow.textContent = '→';
+      upperChain.appendChild(arrow);
+    }
+    const pill = document.createElement('div');
+    pill.className = 'note-pill';
+    pill.innerHTML = `<span class="np-name">${noteName(pc)}</span><span class="np-deg">${uDegs[i]}</span>`;
+    upperChain.appendChild(pill);
+  });
+}
+
+function buildGlossary(){
+  const grid = document.getElementById('glossaryGrid');
+  document.getElementById('glossaryRootLabel').textContent = noteName(root);
+  grid.innerHTML = '';
+  DEGREE_INFO.forEach(d=>{
+    const card = document.createElement('div');
+    card.className = 'gloss-card';
+    const note = noteName(root + d.semis);
+    card.innerHTML = `
+      <div class="gloss-top">
+        <span class="gloss-sym">${d.sym}</span>
+        <span class="gloss-name">${d.name}</span>
+        <span class="gloss-note">${note}</span>
+      </div>
+      <div class="gloss-desc">${d.desc}</div>`;
+    grid.appendChild(card);
+  });
+}
+
+function refreshUI(){
+  document.querySelectorAll('.root-btn').forEach(b=>{
+    b.classList.toggle('active', Number(b.dataset.idx)===root);
+  });
+  document.querySelectorAll('.ust-btn').forEach(b=>{
+    b.classList.toggle('active', Number(b.dataset.idx)===ustIndex);
+  });
+  document.querySelectorAll('.ust-btn').forEach((b,i)=>{
+    const degs = upperDegrees(USTS[i].offset);
+    b.querySelector('[data-deg]').textContent = degs.join(' · ');
+  });
+
+  const ust = USTS[ustIndex];
+  const upperRootPc = (root+ust.offset)%12;
+  document.getElementById('chordLabel').innerHTML =
+    `<span class="lower">${noteName(root)}7</span><span class="slash">/</span><span class="upper">${noteName(upperRootPc)}</span>`;
+
+  const degs = upperDegrees(ust.offset);
+  document.getElementById('explainer').innerHTML =
+    `<b>${noteName(upperRootPc)} major</b> triad over <b>${noteName(root)}7</b> bass supplies <b>${degs.join(', ')}</b> — ${ust.flavor}`;
+
+  paintKeyboard();
+  buildChains();
+  buildGlossary();
+}
+
+// ---------- audio ----------
+let audioUnlocked = false;
+
+function ensureCtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function unlockAudio(){
+  const ctx = ensureCtx();
+  // silent buffer trick — reliably wakes the audio hardware on iOS/Safari
+  const buffer = ctx.createBuffer(1, 1, 22050);
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+  src.connect(ctx.destination);
+  src.start(0);
+
+  const finish = ()=>{
+    audioUnlocked = true;
+    const banner = document.getElementById('audioBanner');
+    const btn = document.getElementById('enableAudioBtn');
+    btn.textContent = '✓ Audio ready';
+    btn.classList.add('done');
+    setTimeout(()=> banner.classList.add('hidden'), 700);
+  };
+
+  if(ctx.state === 'suspended'){
+    ctx.resume().then(finish).catch(finish);
+  } else {
+    finish();
+  }
+}
+
+document.getElementById('enableAudioBtn').addEventListener('click', unlockAudio);
+function freqFor(pc, octaveNumber){
+  const midi = 48 + octaveNumber*12 + pc;
+  return 440 * Math.pow(2, (midi-69)/12);
+}
+function playTone(freq, startTime, duration, gainPeak, ctx){
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(gainPeak, startTime+0.04);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime+duration);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime+duration+0.05);
+  const record = {osc, gain};
+  activeAudioNodes.push(record);
+  osc.onended = ()=>{
+    activeAudioNodes = activeAudioNodes.filter(n=>n!==record);
+  };
+}
+
+function stopAllAudio(){
+  const ctx = ensureCtx();
+  const now = ctx.currentTime;
+  activeAudioNodes.forEach(({osc, gain})=>{
+    try{
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(0.0001, now+0.03);
+      osc.stop(now+0.06);
+    } catch(e){ /* already stopped */ }
+  });
+  activeAudioNodes = [];
+  activeTimeouts.forEach(id=> clearTimeout(id));
+  activeTimeouts = [];
+  document.querySelectorAll('.seq-chip').forEach(c=>c.classList.remove('playing'));
+  const statusEl = document.getElementById('audioStatus');
+  if(statusEl) statusEl.textContent = 'stopped';
+}
+
+function triggerPlayback(){
+  const ctx = ensureCtx();
+  const now = ctx.currentTime;
+  const bNotes = bassNotes(root);
+  const uNotes = upperNotes(root, USTS[ustIndex].offset);
+  bNotes.forEach(pc=> playTone(freqFor(pc, BASS_OCT), now+0.02, 2.0, 0.14, ctx));
+  uNotes.forEach(pc=> playTone(freqFor(pc, UPPER_OCT), now+0.55, 1.5, 0.11, ctx));
+}
+
+function triggerPlaybackArpeggiated(){
+  const ctx = ensureCtx();
+  const now = ctx.currentTime;
+  const bNotes = bassNotes(root);
+  const uNotes = upperNotes(root, USTS[ustIndex].offset);
+  const step = 0.28; // seconds between notes
+  const noteDur = 0.9;
+
+  // bass triad, ascending, one note at a time
+  bNotes.forEach((pc,i)=>{
+    playTone(freqFor(pc, BASS_OCT), now + i*step, noteDur, 0.16, ctx);
+  });
+
+  // upper structure triad comes in right after, ascending, then all three held together at the end
+  const upperStart = now + bNotes.length*step + 0.15;
+  uNotes.forEach((pc,i)=>{
+    playTone(freqFor(pc, UPPER_OCT), upperStart + i*step, noteDur, 0.13, ctx);
+  });
+
+  // final combined swell: everything together, held
+  const finalStart = upperStart + uNotes.length*step + 0.2;
+  bNotes.forEach(pc=> playTone(freqFor(pc, BASS_OCT), finalStart, 1.6, 0.13, ctx));
+  uNotes.forEach(pc=> playTone(freqFor(pc, UPPER_OCT), finalStart, 1.6, 0.11, ctx));
+}
+
+document.getElementById('playBtn').addEventListener('click', ()=>{
+  const statusEl = document.getElementById('audioStatus');
+  try{
+    const ctx = ensureCtx();
+    statusEl.textContent = 'audio context: ' + ctx.state + ' · sampleRate ' + ctx.sampleRate;
+    if(ctx.state === 'suspended'){
+      ctx.resume().then(()=>{
+        statusEl.textContent = 'audio context: ' + ctx.state + ' (resumed) · playing…';
+        triggerPlayback();
+      }).catch(err=>{
+        statusEl.textContent = 'resume() failed: ' + err.message;
+      });
+    } else {
+      statusEl.textContent += ' · playing…';
+      triggerPlayback();
+    }
+  } catch(err){
+    statusEl.textContent = 'error: ' + err.message;
+  }
+});
+
+document.getElementById('playArpBtn').addEventListener('click', ()=>{
+  const statusEl = document.getElementById('audioStatus');
+  try{
+    const ctx = ensureCtx();
+    if(ctx.state === 'suspended'){
+      ctx.resume().then(()=>{
+        statusEl.textContent = 'audio context: ' + ctx.state + ' (resumed) · arpeggiating…';
+        triggerPlaybackArpeggiated();
+      }).catch(err=>{
+        statusEl.textContent = 'resume() failed: ' + err.message;
+      });
+    } else {
+      statusEl.textContent = 'audio context: ' + ctx.state + ' · arpeggiating…';
+      triggerPlaybackArpeggiated();
+    }
+  } catch(err){
+    statusEl.textContent = 'error: ' + err.message;
+  }
+});
+
+document.getElementById('stopBtn').addEventListener('click', stopAllAudio);
+
+function pcDist(a,b){
+  const d = Math.abs(a-b) % 12;
+  return Math.min(d, 12-d);
+}
+
+const TRIAD_PERMS = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+
+function voiceLeadingDistance(setA, setB){
+  let best = Infinity;
+  TRIAD_PERMS.forEach(p=>{
+    let sum = 0;
+    for(let i=0;i<3;i++) sum += pcDist(setA[i], setB[p[i]]);
+    if(sum < best) best = sum;
+  });
+  return best;
+}
+
+function generateSequence(){
+  const smooth = document.getElementById('smoothToggle').checked;
+  const template = PROGRESSION_TEMPLATES[Math.floor(Math.random()*PROGRESSION_TEMPLATES.length)];
+  const tonic = Math.floor(Math.random()*12);
+
+  sequence = [];
+  template.offsets.forEach((off,i)=>{
+    const chordRoot = (tonic+off) % 12;
+    let chosenUst;
+
+    if(i===0 || !smooth){
+      chosenUst = Math.floor(Math.random()*USTS.length);
+    } else {
+      const prevNotes = upperNotes(sequence[i-1].root, USTS[sequence[i-1].ustIndex].offset);
+      let bestIdx = 0, bestDist = Infinity;
+      USTS.forEach((u,k)=>{
+        const candidateNotes = upperNotes(chordRoot, u.offset);
+        const dist = voiceLeadingDistance(prevNotes, candidateNotes);
+        if(dist < bestDist){ bestDist = dist; bestIdx = k; }
+      });
+      chosenUst = bestIdx;
+    }
+    sequence.push({ root: chordRoot, ustIndex: chosenUst });
+  });
+
+  document.getElementById('seqTemplateLabel').textContent =
+    `${template.name} · starting on ${noteName(tonic)}${smooth ? ' · smooth voice-leading' : ''}`;
+  renderSequence();
+}
+
+function renderSequence(){
+  const wrap = document.getElementById('seqChips');
+  wrap.innerHTML = '';
+  sequence.forEach((ch,i)=>{
+    const ust = USTS[ch.ustIndex];
+    const upperRootPc = (ch.root+ust.offset)%12;
+    const chip = document.createElement('div');
+    chip.className = 'seq-chip';
+    chip.dataset.idx = i;
+    chip.innerHTML = `
+      <div class="sc-num">CHORD ${i+1}</div>
+      <div class="sc-chord"><span class="sc-lower">${noteName(ch.root)}7</span><span class="sc-slash">/</span><span class="sc-upper">${noteName(upperRootPc)}</span></div>
+      <div class="sc-ust">${ust.label}</div>`;
+    chip.onclick = ()=>{
+      root = ch.root;
+      ustIndex = ch.ustIndex;
+      refreshUI();
+    };
+    wrap.appendChild(chip);
+  });
+}
+
+function playSequenceNow(){
+  const ctx = ensureCtx();
+  const now = ctx.currentTime;
+  const chordDur = 1.3;
+  const gap = 0.15;
+  const chips = document.querySelectorAll('.seq-chip');
+
+  sequence.forEach((ch,i)=>{
+    const startTime = now + i*(chordDur+gap);
+    const bNotes = bassNotes(ch.root);
+    const uNotes = upperNotes(ch.root, USTS[ch.ustIndex].offset);
+    bNotes.forEach(pc=> playTone(freqFor(pc, BASS_OCT), startTime, chordDur, 0.14, ctx));
+    uNotes.forEach(pc=> playTone(freqFor(pc, UPPER_OCT), startTime+0.06, chordDur-0.06, 0.11, ctx));
+
+    const delayMs = i*(chordDur+gap)*1000;
+    const tid = setTimeout(()=>{
+      chips.forEach(c=>c.classList.remove('playing'));
+      if(chips[i]) chips[i].classList.add('playing');
+    }, delayMs);
+    activeTimeouts.push(tid);
+  });
+
+  const finalTid = setTimeout(()=>{
+    chips.forEach(c=>c.classList.remove('playing'));
+  }, sequence.length*(chordDur+gap)*1000);
+  activeTimeouts.push(finalTid);
+}
+
+function withScrollLock(fn){
+  const scrollY = window.scrollY;
+  fn();
+  // restore immediately, then again on next frame in case the browser
+  // tries to auto-scroll a focused input into view after layout settles
+  window.scrollTo(0, scrollY);
+  requestAnimationFrame(()=> window.scrollTo(0, scrollY));
+}
+
+document.getElementById('regenBtn').addEventListener('click', ()=>{
+  withScrollLock(generateSequence);
+});
+
+document.getElementById('smoothToggle').addEventListener('change', (e)=>{
+  withScrollLock(generateSequence);
+  e.target.blur();
+});
+
+// ---------- zoom controls ----------
+let zoomLevel = 1.0;
+const ZOOM_MIN = 0.5;
+const ZOOM_MAX = 1.3;
+const ZOOM_STEP = 0.1;
+
+function applyZoom(){
+  const wrapEl = document.getElementById('wrap');
+  wrapEl.style.zoom = zoomLevel;
+  document.getElementById('zoomResetBtn').textContent = Math.round(zoomLevel*100) + '%';
+}
+
+document.getElementById('zoomOutBtn').addEventListener('click', ()=>{
+  zoomLevel = Math.max(ZOOM_MIN, +(zoomLevel - ZOOM_STEP).toFixed(2));
+  applyZoom();
+});
+document.getElementById('zoomInBtn').addEventListener('click', ()=>{
+  zoomLevel = Math.min(ZOOM_MAX, +(zoomLevel + ZOOM_STEP).toFixed(2));
+  applyZoom();
+});
+document.getElementById('zoomResetBtn').addEventListener('click', ()=>{
+  zoomLevel = 1.0;
+  applyZoom();
+});
+
+document.getElementById('playSeqBtn').addEventListener('click', ()=>{
+  const ctx = ensureCtx();
+  if(ctx.state === 'suspended'){
+    ctx.resume().then(playSequenceNow);
+  } else {
+    playSequenceNow();
+  }
+});
+
+// ---------- MIDI export ----------
+function midiNoteFor(pc, octaveNumber){
+  return 48 + octaveNumber*12 + pc; // matches freqFor's MIDI mapping
+}
+
+function varLenBytes(value){
+  let bytes = [value & 0x7f];
+  value >>= 7;
+  while(value > 0){
+    bytes.unshift((value & 0x7f) | 0x80);
+    value >>= 7;
+  }
+  return bytes;
+}
+
+function buildMidiFile(events, ticksPerQuarter, bpm){
+  // events: array of {tick, type:'on'|'off', note, velocity}
+  const sorted = events.slice().sort((a,b)=> a.tick - b.tick);
+
+  const trackBytes = [];
+  const microsPerQuarter = Math.round(60000000 / bpm);
+  trackBytes.push(...varLenBytes(0), 0xFF, 0x51, 0x03,
+    (microsPerQuarter >> 16) & 0xFF, (microsPerQuarter >> 8) & 0xFF, microsPerQuarter & 0xFF);
+
+  let lastTick = 0;
+  sorted.forEach(e=>{
+    const delta = Math.max(0, e.tick - lastTick);
+    lastTick = e.tick;
+    trackBytes.push(...varLenBytes(delta));
+    const status = (e.type === 'on' ? 0x90 : 0x80) | 0x00;
+    trackBytes.push(status, e.note & 0x7F, (e.velocity||0) & 0x7F);
+  });
+
+  trackBytes.push(...varLenBytes(0), 0xFF, 0x2F, 0x00);
+  const trackLength = trackBytes.length;
+
+  const header = [0x4D,0x54,0x68,0x64, 0,0,0,6, 0,0, 0,1, (ticksPerQuarter>>8)&0xFF, ticksPerQuarter&0xFF];
+  const trackHeader = [0x4D,0x54,0x72,0x6B,
+    (trackLength>>24)&0xFF, (trackLength>>16)&0xFF, (trackLength>>8)&0xFF, trackLength&0xFF];
+
+  return new Uint8Array([...header, ...trackHeader, ...trackBytes]);
+}
+
+function downloadMidiFile(bytes, filename){
+  const blob = new Blob([bytes], {type:'audio/midi'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=> URL.revokeObjectURL(url), 1500);
+}
+
+document.getElementById('exportChordMidiBtn').addEventListener('click', ()=>{
+  const bNotes = bassNotes(root);
+  const ust = USTS[ustIndex];
+  const uNotes = upperNotes(root, ust.offset);
+  const ticksPerQuarter = 480;
+  const chordTicks = ticksPerQuarter * 4; // one bar, whole note
+
+  const events = [];
+  bNotes.forEach(pc=>{
+    const note = midiNoteFor(pc, BASS_OCT);
+    events.push({tick:0, type:'on', note, velocity:88});
+    events.push({tick:chordTicks, type:'off', note, velocity:0});
+  });
+  uNotes.forEach(pc=>{
+    const note = midiNoteFor(pc, UPPER_OCT);
+    events.push({tick:0, type:'on', note, velocity:72});
+    events.push({tick:chordTicks, type:'off', note, velocity:0});
+  });
+
+  const bytes = buildMidiFile(events, ticksPerQuarter, 100);
+  const filename = `${noteName(root)}7_${ust.key}_upper_structure.mid`;
+  downloadMidiFile(bytes, filename);
+});
+
+document.getElementById('exportSeqMidiBtn').addEventListener('click', ()=>{
+  const ticksPerQuarter = 480;
+  const chordTicks = ticksPerQuarter * 2; // half-note per chord, moves at a reasonable clip
+  const events = [];
+
+  sequence.forEach((ch,i)=>{
+    const startTick = i * chordTicks;
+    const endTick = startTick + chordTicks - 10; // tiny gap so notes don't tie together
+    const bNotes = bassNotes(ch.root);
+    const uNotes = upperNotes(ch.root, USTS[ch.ustIndex].offset);
+
+    bNotes.forEach(pc=>{
+      const note = midiNoteFor(pc, BASS_OCT);
+      events.push({tick:startTick, type:'on', note, velocity:88});
+      events.push({tick:endTick, type:'off', note, velocity:0});
+    });
+    uNotes.forEach(pc=>{
+      const note = midiNoteFor(pc, UPPER_OCT);
+      events.push({tick:startTick, type:'on', note, velocity:72});
+      events.push({tick:endTick, type:'off', note, velocity:0});
+    });
+  });
+
+  const bytes = buildMidiFile(events, ticksPerQuarter, 100);
+  downloadMidiFile(bytes, `upper_structure_sequence_${sequence.length}chords.mid`);
+});
+
+// ---------- PDF export (standalone printable page, no external library) ----------
+function buildPrintableHTML(){
+  const templateLabel = document.getElementById('seqTemplateLabel').textContent;
+  const dateStr = new Date().toLocaleDateString();
+
+  let chordsHtml = '';
+  sequence.forEach((ch,i)=>{
+    const ust = USTS[ch.ustIndex];
+    const upperRootPc = (ch.root+ust.offset) % 12;
+    const bNotes = bassNotes(ch.root);
+    const uNotes = upperNotes(ch.root, ust.offset);
+    const uDegs = upperDegrees(ust.offset);
+    const leftText = bNotes.map(pc => `${noteName(pc)} (${degreeOf(pc-ch.root)})`).join('  →  ');
+    const rightText = uNotes.map((pc,idx) => `${noteName(pc)} (${uDegs[idx]})`).join('  →  ');
+    const narrative = `${noteName(upperRootPc)} major triad over ${noteName(ch.root)}7 bass supplies ${uDegs.join(', ')} — ${ust.flavor}`;
+
+    chordsHtml += `
+      <div class="chord-block">
+        <div class="chord-title">Chord ${i+1} — ${noteName(ch.root)}7 / ${noteName(upperRootPc)}</div>
+        <div class="hand-row">
+          <div class="hand-label left">LEFT HAND — Bass Triad (root · 3 · b7)</div>
+          <div class="hand-notes">${leftText}</div>
+        </div>
+        <div class="hand-row">
+          <div class="hand-label right">RIGHT HAND — Upper Structure (${ust.label})</div>
+          <div class="hand-notes">${rightText}</div>
+        </div>
+        <div class="narrative">${narrative}</div>
+      </div>`;
+  });
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upper Structure Triads — Chord Sequence</title>
+<style>
+  body{ font-family: Georgia, 'Times New Roman', serif; color:#1a1a1a; max-width:720px; margin:40px auto; padding:0 24px; }
+  h1{ font-size:22px; margin-bottom:2px; }
+  .sub{ font-family: Arial, sans-serif; font-size:12px; color:#666; margin-bottom:24px; }
+  .chord-block{ margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid #ddd; page-break-inside:avoid; }
+  .chord-title{ font-size:17px; font-weight:bold; margin-bottom:8px; }
+  .hand-row{ margin-bottom:6px; font-family: Arial, sans-serif; }
+  .hand-label{ font-size:10.5px; font-weight:bold; letter-spacing:.04em; text-transform:uppercase; }
+  .hand-label.left{ color:#8a6a1f; }
+  .hand-label.right{ color:#256158; }
+  .hand-notes{ font-size:13px; margin-top:1px; }
+  .narrative{ font-family: Arial, sans-serif; font-size:11px; color:#555; font-style:italic; margin-top:6px; }
+  .print-hint{ font-family: Arial, sans-serif; font-size:12px; color:#555; background:#f4f4f4; padding:14px 16px; border-radius:8px; margin-bottom:24px; }
+  .print-hint p{ margin:0 0 10px; }
+  .print-btn{
+    font-family: Arial, sans-serif; font-size:14px; font-weight:bold;
+    background:#256158; color:#fff; border:none; border-radius:8px;
+    padding:10px 20px; cursor:pointer;
+  }
+  .print-btn:hover{ background:#1c4a43; }
+  @media print{ .print-hint{ display:none; } }
+</style>
+</head>
+<body>
+  <div class="print-hint">
+    <p><strong>On a computer:</strong> tap the button below, then choose "Save as PDF" as the destination.</p>
+    <p><strong>On iPhone/iPad:</strong> tap Share (or the ⋯ menu) → Print → pinch outward on the preview to open it full-screen → tap Share again → Save to Files.</p>
+    <button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+  </div>
+  <h1>Upper Structure Triads — Chord Sequence</h1>
+  <div class="sub">${templateLabel} · Generated ${dateStr}</div>
+  ${chordsHtml}
+</body>
+</html>`;
+}
+
+document.getElementById('exportSeqPdfBtn').addEventListener('click', ()=>{
+  const html = buildPrintableHTML();
+  const blob = new Blob([html], { type:'text/html' });
+  const url = URL.createObjectURL(blob);
+
+  const newWin = window.open(url, '_blank');
+  if(!newWin){
+    // popup blocked — fall back to a direct file download the user can open themselves
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `upper_structure_sequence_${sequence.length}chords.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+  setTimeout(()=> URL.revokeObjectURL(url), 3000);
+});
+
+generateSequence();
+refreshUI();
+</script>
+</body>
+</html>
